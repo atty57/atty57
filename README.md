@@ -39,11 +39,10 @@ Your weekly Claude usage resets on a fixed day, and whatever you haven't used is
 
 <p align="left">
   <a href="https://github.com/atty57/issue-scout-app/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/🔭_issue_scout-v0.2.0_beta-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
-  <a href="https://github.com/atty57/issue-scout-template"><img src="https://img.shields.io/badge/engine-template-22D3EE?style=flat-square&labelColor=0A0B10" /></a>
   <a href="https://github.com/atty57/issue-scout-app"><img src="https://img.shields.io/badge/license-MIT-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
 </p>
 
-**Find your next contribution. Review the evidence. Make it yours.** **Issue Scout** finds an open-source issue that fits your skills, drafts a fix, tests it, and hands you the evidence — it never claims an issue, comments, or opens a pull request for you. The Windows app (Electron · React · TypeScript) drives a Python [engine](https://github.com/atty57/issue-scout-template) that runs in your own private repository on GitHub Actions, with models you choose independently for picking and fixing (Groq · OpenAI · Anthropic · OpenAI-compatible · Claude Code · Codex).
+**Find your next contribution. Review the evidence. Make it yours.** **Issue Scout** finds an open-source issue that fits your skills, drafts a fix, tests it, and hands you the evidence — it never claims an issue, comments, or opens a pull request for you. The Windows app (Electron · React · TypeScript) runs each scout in your own private repository on GitHub Actions, with models you choose independently for picking and fixing (Groq · OpenAI · Anthropic · OpenAI-compatible · Claude Code · Codex).
 
 | | |
 |---|---|
