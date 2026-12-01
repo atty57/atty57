@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/atty57/moonlight"><img src="https://img.shields.io/badge/☾_moonlight-v0.1-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
+  <a href="https://github.com/atty57/issue-scout-app"><img src="https://img.shields.io/badge/🔭_issue_scout-v0.2.0_beta-22D3EE?style=flat-square&labelColor=0A0B10" /></a>
   <a href="https://www.linkedin.com/in/atharva-vichare-68739a213"><img src="https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=flat-square&labelColor=0A0B10&logo=linkedin" /></a>
   <a href="https://portfolio-atty57s-projects.vercel.app"><img src="https://img.shields.io/badge/portfolio-visit-22D3EE?style=flat-square&labelColor=0A0B10&logo=vercel" /></a>
 </p>
@@ -32,6 +33,26 @@ Your weekly Claude usage resets on a fixed day, and whatever you haven't used is
 /moonlight:setup
 ```
 
+<br />
+
+## 🔭 Issue Scout
+
+<p align="left">
+  <a href="https://github.com/atty57/issue-scout-app/releases/tag/v0.2.0"><img src="https://img.shields.io/badge/🔭_issue_scout-v0.2.0_beta-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
+  <a href="https://github.com/atty57/issue-scout-template"><img src="https://img.shields.io/badge/engine-template-22D3EE?style=flat-square&labelColor=0A0B10" /></a>
+  <a href="https://github.com/atty57/issue-scout-app"><img src="https://img.shields.io/badge/license-MIT-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
+</p>
+
+**Find your next contribution. Review the evidence. Make it yours.** **Issue Scout** finds an open-source issue that fits your skills, drafts a fix, tests it, and hands you the evidence — it never claims an issue, comments, or opens a pull request for you. The Windows app (Electron · React · TypeScript) drives a Python [engine](https://github.com/atty57/issue-scout-template) that runs in your own private repository on GitHub Actions, with models you choose independently for picking and fixing (Groq · OpenAI · Anthropic · OpenAI-compatible · Claude Code · Codex).
+
+| | |
+|---|---|
+| **Finds a fit** | Matches open issues to your languages, skills and labels across Python, JavaScript / TypeScript, C#, C, Go, Rust, Java and C++ — then checks each one is still unclaimed, has no open PR, and allows AI-assisted contributions |
+| **Drafts & validates** | Writes the fix in a throwaway container; a code fix ships only with a regression test that fails before the fix and passes after it |
+| **You stay the author** | Delivers a review brief and patch in the app (or by email) — you review the diff and validation, then claim and submit it yourself |
+| **New in v0.2.0** | Experimental **Explain** tab: a Before / After / Changes diagram of how the bug happens, where the fix steps in, and the recorded checks behind each step |
+
+**[⬇ Download v0.2.0 for Windows](https://github.com/atty57/issue-scout-app/releases/download/v0.2.0/Issue-Scout-Setup-0.2.0-x64.exe)** · [release notes & checksum](https://github.com/atty57/issue-scout-app/releases/tag/v0.2.0) · Windows x64 beta (unsigned) · MIT
 
 <br />
 
@@ -60,6 +81,9 @@ Microsoft's SDK for building AI agents and multi-agent workflows in **Python** a
 
 | PR | Stack | Change |
 |---|---|---|
+| [#10362](https://github.com/microsoft/agent-framework/pull/10362) | Python | **Plain text rejected over A2A.** Cards advertising `text/plain` / `text/*` rejected ordinary text — and routed it through the JSON parser when JSON was also advertised. Generic text modes now match as text. *(draft)* |
+| [#10324](https://github.com/microsoft/agent-framework/pull/10324) | .NET | **Lost failure on fast-failing background runs.** If execution failed before creation returned, the handler answered 500 with no response ID to poll. It now returns the queued response (202) so the stored failure stays reachable. *(draft)* |
+| [#10285](https://github.com/microsoft/agent-framework/pull/10285) | Python | **Dropped tool restrictions.** `allowed_tools` was dropped and only `auto` / `required` sent, letting the model pick any declared tool. The caller's restriction now survives in streaming and non-streaming Chat Completions requests. |
 | [#8465](https://github.com/microsoft/agent-framework/pull/8465) | .NET | Fix AG-UI `Unknown chat role: reasoning` error on follow-up turns |
 | [#8018](https://github.com/microsoft/agent-framework/pull/8018) | .NET | Surface the real workflow exception instead of a JSON serialization error |
 
@@ -69,17 +93,19 @@ Microsoft's SDK for building AI agents and multi-agent workflows in **Python** a
 
 ## 🌐 Open Source · elsewhere
 
-The same bug-hunting, pointed at other projects I use — Google's fuzzing platform, the Mermaid diagrams-as-code library, and local inference and voice tooling.
+The same bug-hunting, pointed at other projects I use — Node.js and ClickHouse clients, DocumentDB, Google's fuzzing platform, the Mermaid diagrams-as-code library, and local inference and voice tooling.
 
 | Project | PR | Status | Change |
 |---|---|---|---|
 | [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp) | [#5758](https://github.com/PrefectHQ/fastmcp/pull/5758) | ✅ Merged | **Ignored per-server timeouts.** A `timeout` set on an individual server in the MCP config was ignored; connections now honor each server's configured timeout instead of only the global default. |
 | [google/clusterfuzz](https://github.com/google/clusterfuzz) | [#5503](https://github.com/google/clusterfuzz/pull/5503) | ✅ Merged | **Invisible admin action.** Non-admins couldn't see the "remove duplicate" button on a testcase at all. It now shows as disabled with a tooltip explaining it's admin-only, and the server still enforces the check. |
 | [OpenWhispr](https://github.com/OpenWhispr/openwhispr) | [#2651](https://github.com/OpenWhispr/openwhispr/pull/2651) | ✅ Merged | Idle-timeout for streaming replies, so local and self-hosted models get time to respond instead of being cut off |
+| [ClickHouse/clickhouse-js](https://github.com/ClickHouse/clickhouse-js) | [#1178](https://github.com/ClickHouse/clickhouse-js/pull/1178) | 🔄 In review | **Wrong error after partial results.** When a query failed after result rows were already written, the client could report an old row's error code (60) instead of the real failure (395). The shared parser now reads the exception from the final row in both the Node.js and Web clients. |
+| [nodejs/undici](https://github.com/nodejs/undici) | [#6191](https://github.com/nodejs/undici/pull/6191) | 🔄 In review | **Hung HTTP/2 aborts.** Aborting a request whose body was still queued behind flow control never sent `RST_STREAM`, looping on empty DATA frames until the process was OOM-killed. Aborts now send `RST_STREAM (CANCEL)` promptly. |
+| [documentdb/documentdb](https://github.com/documentdb/documentdb) | [#819](https://github.com/documentdb/documentdb/pull/819) | 🔄 In review | **Sorted cursors starved other reads.** They expired after 60 idle seconds and could pin every data-pool connection. They now default to 600s, reject unsupported `noCursorTimeout`, and always leave one connection for ordinary reads. |
 | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | [#8350](https://github.com/mermaid-js/mermaid/pull/8350) | 🔄 In review | **Parentheses broke flowchart labels.** `A[Label (note)]` failed to parse unless quoted. Added a dedicated lexer state so square-bracket labels accept them. |
 | [vLLM](https://github.com/vllm-project/vllm) | [#60512](https://github.com/vllm-project/vllm/pull/60512) | 🔄 In review | Keep still-prefilling rows out of full CUDA-graph decode, fixing nondeterministic one-token prompts on Mamba-hybrid models |
 | [SGLang](https://github.com/sgl-project/sglang) | [#42424](https://github.com/sgl-project/sglang/pull/42424) | 🔄 In review | Reject `--speculative-token-map` when the target `lm_head` is vocab-sharded, instead of a device-side assert at init |
-| [vstorm-co/pydantic-deepagents](https://github.com/vstorm-co/pydantic-deepagents) | [#251](https://github.com/vstorm-co/pydantic-deepagents/pull/251) | 🔄 In review | **Ignored configured model in ACP sessions.** New ACP sessions always started on the first hard-coded Anthropic picker option, overriding `--model`, `PYDANTIC_DEEP_MODEL` and provider auto-detection; the resolved default now comes first, custom model IDs included. |
 
 <br />
 
