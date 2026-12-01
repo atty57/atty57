@@ -42,13 +42,13 @@ Your weekly Claude usage resets on a fixed day, and whatever you haven't used is
   <a href="https://github.com/atty57/issue-scout-app"><img src="https://img.shields.io/badge/license-MIT-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
 </p>
 
-**Find your next contribution. Review the evidence. Make it yours.** **Issue Scout** finds an open-source issue that fits your skills, drafts a fix, tests it, and hands you the evidence — it never claims an issue, comments, or opens a pull request for you. The Windows app (Electron · React · TypeScript) runs each scout in your own private repository on GitHub Actions, with models you choose independently for picking and fixing (Groq · OpenAI · Anthropic · OpenAI-compatible · Claude Code · Codex).
+**Find your next contribution. Review the evidence. Make it yours.** **Issue Scout** finds an open-source issue that fits your skills, drafts a fix, tests it, and hands you the evidence. It never claims an issue, comments, or opens a pull request for you. The Windows app (Electron · React · TypeScript) runs each scout in your own private repository on GitHub Actions, with models you choose independently for picking and fixing (Groq · OpenAI · Anthropic · OpenAI-compatible · Claude Code · Codex).
 
 | | |
 |---|---|
-| **Finds a fit** | Matches open issues to your languages, skills and labels across Python, JavaScript / TypeScript, C#, C, Go, Rust, Java and C++ — then checks each one is still unclaimed, has no open PR, and allows AI-assisted contributions |
+| **Finds a fit** | Matches open issues to your languages, skills and labels across Python, JavaScript / TypeScript, C#, C, Go, Rust, Java and C++, then checks each one is still unclaimed, has no open PR, and allows AI-assisted contributions |
 | **Drafts & validates** | Writes the fix in a throwaway container; a code fix ships only with a regression test that fails before the fix and passes after it |
-| **You stay the author** | Delivers a review brief and patch in the app (or by email) — you review the diff and validation, then claim and submit it yourself |
+| **You stay the author** | Delivers a review brief and patch in the app (or by email): you review the diff and validation, then claim and submit it yourself |
 | **New in v0.2.0** | Experimental **Explain** tab: a Before / After / Changes diagram of how the bug happens, where the fix steps in, and the recorded checks behind each step |
 
 **[⬇ Download v0.2.0 for Windows](https://github.com/atty57/issue-scout-app/releases/download/v0.2.0/Issue-Scout-Setup-0.2.0-x64.exe)** · [release notes & checksum](https://github.com/atty57/issue-scout-app/releases/tag/v0.2.0) · Windows x64 beta (unsigned) · MIT
@@ -72,15 +72,15 @@ Microsoft's SDK for building AI agents and multi-agent workflows in **Python** a
 | [#7655](https://github.com/microsoft/agent-framework/pull/7655) | Python | **Lost attachments over AG-UI.** File attachments were silently dropped when the URL arrived in `source.value`; they now make it through. |
 | [#7951](https://github.com/microsoft/agent-framework/pull/7951) | Python | **Crash on shutdown.** `A2AAgent` threw an `AttributeError` on exit when the caller supplied their own `http_client`; fixed the teardown path. |
 | [#8265](https://github.com/microsoft/agent-framework/pull/8265) | .NET | **Lost continuation token under telemetry.** Background-response continuation tokens were dropped when an agent was wrapped with `UseOpenTelemetry`, so a resume threw; the token now survives the telemetry pipeline. |
-| [#9176](https://github.com/microsoft/agent-framework/pull/9176) | Python | **Swallowed formula tail.** The declarative evaluator matched `Concat` / `Concatenate` / `MessageText` against the *whole* formula, so anything after the call's own closing paren — e.g. `Concat("a") & Lower("B")` — got pulled into its arguments and silently mis-evaluated (or threw a spurious PowerFx error). It now scans for the parenthesis that actually closes the call, so only the call itself is matched. |
+| [#9176](https://github.com/microsoft/agent-framework/pull/9176) | Python | **Swallowed formula tail.** The declarative evaluator matched `Concat` / `Concatenate` / `MessageText` against the *whole* formula, so anything after the call's own closing paren, e.g. `Concat("a") & Lower("B")`, got pulled into its arguments and silently mis-evaluated (or threw a spurious PowerFx error). It now scans for the parenthesis that actually closes the call, so only the call itself is matched. |
 | [#7920](https://github.com/microsoft/agent-framework/pull/7920) | .NET | **Explicit `null`s in AG-UI events.** SSE events were serialized with every unset field written as `null`, bloating the stream and tripping strict AG-UI clients. Null properties are now omitted, so events go out in the shape the protocol expects. |
-| [#10106](https://github.com/microsoft/agent-framework/pull/10106) | Python | **Dropped `redacted_thinking` in tool loops.** Anthropic `redacted_thinking` blocks were dropped while parsing a Claude response, so the follow-up request carrying the `tool_result` went out missing reasoning Anthropic requires returned unmodified. They now round-trip in order — streaming, non-streaming and `pause_turn` continuations included. |
+| [#10106](https://github.com/microsoft/agent-framework/pull/10106) | Python | **Dropped `redacted_thinking` in tool loops.** Anthropic `redacted_thinking` blocks were dropped while parsing a Claude response, so the follow-up request carrying the `tool_result` went out missing reasoning Anthropic requires returned unmodified. They now round-trip in order: streaming, non-streaming and `pause_turn` continuations included. |
 
 #### 🔄 In review
 
 | PR | Stack | Change |
 |---|---|---|
-| [#10362](https://github.com/microsoft/agent-framework/pull/10362) | Python | **Plain text rejected over A2A.** Cards advertising `text/plain` / `text/*` rejected ordinary text — and routed it through the JSON parser when JSON was also advertised. Generic text modes now match as text. *(draft)* |
+| [#10362](https://github.com/microsoft/agent-framework/pull/10362) | Python | **Plain text rejected over A2A.** Cards advertising `text/plain` / `text/*` rejected ordinary text and routed it through the JSON parser when JSON was also advertised. Generic text modes now match as text. *(draft)* |
 | [#10324](https://github.com/microsoft/agent-framework/pull/10324) | .NET | **Lost failure on fast-failing background runs.** If execution failed before creation returned, the handler answered 500 with no response ID to poll. It now returns the queued response (202) so the stored failure stays reachable. *(draft)* |
 | [#10285](https://github.com/microsoft/agent-framework/pull/10285) | Python | **Dropped tool restrictions.** `allowed_tools` was dropped and only `auto` / `required` sent, letting the model pick any declared tool. The caller's restriction now survives in streaming and non-streaming Chat Completions requests. |
 | [#8465](https://github.com/microsoft/agent-framework/pull/8465) | .NET | Fix AG-UI `Unknown chat role: reasoning` error on follow-up turns |
@@ -92,7 +92,7 @@ Microsoft's SDK for building AI agents and multi-agent workflows in **Python** a
 
 ## 🌐 Open Source · elsewhere
 
-The same bug-hunting, pointed at other projects I use — Node.js and ClickHouse clients, DocumentDB, Google's fuzzing platform, the Mermaid diagrams-as-code library, and local inference and voice tooling.
+The same bug-hunting, pointed at other projects I use: Node.js and ClickHouse clients, DocumentDB, Google's fuzzing platform, the Mermaid diagrams-as-code library, and local inference and voice tooling.
 
 | Project | PR | Status | Change |
 |---|---|---|---|
@@ -143,7 +143,7 @@ Linkedin - https://www.linkedin.com/in/atharva-vichare-68739a213
 
 <img src="assets/contribution-city.svg" width="100%" alt="An isometric night skyline built from my GitHub contributions: one building per day of the last year, taller and brighter for busier days." />
 
-<p><sub>One building per day of the last year — height and colour track that day's contributions, empty plots are days off. Redrawn nightly by a <a href="/.github/workflows/contribution-city.yml">GitHub Action</a>.</sub></p>
+<p><sub>One building per day of the last year: height and colour track that day's contributions, empty plots are days off. Redrawn nightly by a <a href="/.github/workflows/contribution-city.yml">GitHub Action</a>.</sub></p>
 
 <br />
 
