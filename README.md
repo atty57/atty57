@@ -84,7 +84,6 @@ Microsoft's SDK for building AI agents and multi-agent workflows in **Python** a
 | [#10324](https://github.com/microsoft/agent-framework/pull/10324) | .NET | **Lost failure on fast-failing background runs.** If execution failed before creation returned, the handler answered 500 with no response ID to poll. It now returns the queued response (202) so the stored failure stays reachable. *(draft)* |
 | [#10285](https://github.com/microsoft/agent-framework/pull/10285) | Python | **Dropped tool restrictions.** `allowed_tools` was dropped and only `auto` / `required` sent, letting the model pick any declared tool. The caller's restriction now survives in streaming and non-streaming Chat Completions requests. |
 | [#8465](https://github.com/microsoft/agent-framework/pull/8465) | .NET | Fix AG-UI `Unknown chat role: reasoning` error on follow-up turns |
-| [#8018](https://github.com/microsoft/agent-framework/pull/8018) | .NET | Surface the real workflow exception instead of a JSON serialization error |
 
 <a href="https://github.com/microsoft/agent-framework/pulls?q=is%3Apr+author%3Aatty57"><img src="https://img.shields.io/badge/all_my_PRs_→-7C5CFF?style=flat-square&logo=github&labelColor=0A0B10" /></a>
 
@@ -92,7 +91,7 @@ Microsoft's SDK for building AI agents and multi-agent workflows in **Python** a
 
 ## 🌐 Open Source · elsewhere
 
-The same bug-hunting, pointed at other projects I use: Node.js and ClickHouse clients, DocumentDB, Google's fuzzing platform, the Mermaid diagrams-as-code library, and local inference and voice tooling.
+The same bug-hunting, pointed at other projects I use: Node.js and ClickHouse clients, DocumentDB, Google's fuzzing platform, the Mermaid diagrams-as-code library, Signet's memory layer for agent harnesses, and local inference and voice tooling.
 
 | Project | PR | Status | Change |
 |---|---|---|---|
@@ -105,6 +104,7 @@ The same bug-hunting, pointed at other projects I use: Node.js and ClickHouse cl
 | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | [#8350](https://github.com/mermaid-js/mermaid/pull/8350) | 🔄 In review | **Parentheses broke flowchart labels.** `A[Label (note)]` failed to parse unless quoted. Added a dedicated lexer state so square-bracket labels accept them. |
 | [vLLM](https://github.com/vllm-project/vllm) | [#60512](https://github.com/vllm-project/vllm/pull/60512) | 🔄 In review | Keep still-prefilling rows out of full CUDA-graph decode, fixing nondeterministic one-token prompts on Mamba-hybrid models |
 | [SGLang](https://github.com/sgl-project/sglang) | [#42424](https://github.com/sgl-project/sglang/pull/42424) | 🔄 In review | Reject `--speculative-token-map` when the target `lm_head` is vocab-sharded, instead of a device-side assert at init |
+| [Signet-AI/signetai](https://github.com/Signet-AI/signetai) | [#2328](https://github.com/Signet-AI/signetai/pull/2328) | 🔄 In review | **Silently dropped setup flags.** On an existing installation, `signet setup --non-interactive` ignored `--name`, `--embedding-provider`, `--extraction-provider` and `--remote-url`, printed success and exited 0, and `--dry-run` could still write `agent.yaml` and start the daemon. It now refuses flags that branch does not apply, names them, and exits 1 before anything is written. |
 
 <br />
 
