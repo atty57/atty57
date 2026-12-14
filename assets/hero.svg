@@ -53,6 +53,6 @@
 
     <rect x="52" y="292" width="540" height="40" rx="20" fill="#fff" fill-opacity=".05" stroke="#fff" stroke-opacity=".1"/>
     <circle class="pulse" cx="72" cy="312" r="5" fill="#2EE59D"/>
-    <text x="88" y="318" class="mono" font-size="15" fill="#D6D8E1">now shipping → moonlight v0.1 · agent-framework PRs<tspan class="caret" fill="#7C5CFF"> ▍</tspan></text>
+    <text x="88" y="318" class="mono" font-size="15" fill="#D6D8E1">now shipping → moonlight v0.2.1 · agent-framework PRs<tspan class="caret" fill="#7C5CFF"> ▍</tspan></text>
   </g>
 </svg>

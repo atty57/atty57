@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/atty57/moonlight"><img src="https://img.shields.io/badge/☾_moonlight-v0.1-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
+  <a href="https://github.com/atty57/moonlight"><img src="https://img.shields.io/badge/☾_moonlight-v0.2.1-7C5CFF?style=flat-square&labelColor=0A0B10" /></a>
   <a href="https://github.com/atty57/issue-scout-app"><img src="https://img.shields.io/badge/🔭_issue_scout-v0.2.0_beta-22D3EE?style=flat-square&labelColor=0A0B10" /></a>
   <a href="https://www.linkedin.com/in/atharva-vichare-68739a213"><img src="https://img.shields.io/badge/LinkedIn-connect-0A66C2?style=flat-square&labelColor=0A0B10&logo=linkedin" /></a>
   <a href="https://portfolio-atty57s-projects.vercel.app"><img src="https://img.shields.io/badge/portfolio-visit-22D3EE?style=flat-square&labelColor=0A0B10&logo=vercel" /></a>
@@ -18,18 +18,22 @@ I'm a software developer with a passion for building efficient, scalable solutio
 
 <a href="https://github.com/atty57/moonlight"><img src="assets/moonlight.svg" width="100%" alt="Moonlight: give your leftover AI usage a night job" /></a>
 
-Your weekly Claude usage resets on a fixed day, and whatever you haven't used is gone. **Moonlight** is a Claude Code plugin that spends it on your backlog: on the last night before the reset, a cloud agent works through your task queue while you sleep and leaves **draft pull requests** for the morning.
+Your weekly Claude usage resets on a fixed day, and whatever you haven't used is gone. **Moonlight** is a Claude Code plugin that spends it on your backlog: on the last night before the reset, a cloud agent works through your task queue while you sleep and leaves **draft pull requests** for the morning. Version 0.2.1 adds extra runs on quiet weeks, a local mode for work that needs your machine, and queueing from your phone.
 
 | | |
 |---|---|
-| **Queue anything** | `/moonlight:add <task>` for code, or research and writing with `repo: none` |
+| **Queue anything** | `/moonlight:add <task>` for code, or research, writing, documents, spreadsheets and email drafts with `repo: none`. Results land in `outputs/`; nothing is ever sent |
+| **Queue from your phone** | In the Claude app, pick your queue repo and say what you want done. The session queues it instead of doing it. Setup gives you a link to bookmark |
 | **Runs in the cloud** | Scheduled as cloud routines inside your sleep window, so your laptop can be off |
-| **Safe by default** | Works on its own branches, opens draft PRs only, never merges |
+| **Extra runs** | `/moonlight:extra` adds a run tonight. The status line flags weeks on pace to use under 60% of the limit while tasks are waiting |
+| **Local mode** | `/moonlight:local` runs `where: local` tasks on this computer, for a GPU or files that are not on GitHub. Code tasks use their own worktree |
+| **Safe by default** | Works on its own branches, opens draft PRs only, never merges. Setup attaches none of your connectors |
 | **Loses nothing** | Pushes after every step, so hitting the usage limit never loses work |
 
 ```text
 /plugin marketplace add atty57/moonlight
 /plugin install moonlight@moonlight
+/reload-plugins
 /moonlight:setup
 ```
 
@@ -99,11 +103,13 @@ The same bug-hunting, pointed at other projects I use: Node.js and ClickHouse cl
 | [PrefectHQ/fastmcp](https://github.com/PrefectHQ/fastmcp) | [#5758](https://github.com/PrefectHQ/fastmcp/pull/5758) | ✅ Merged | **Ignored per-server timeouts.** A `timeout` set on an individual server in the MCP config was ignored; connections now honor each server's configured timeout instead of only the global default. |
 | [google/clusterfuzz](https://github.com/google/clusterfuzz) | [#5503](https://github.com/google/clusterfuzz/pull/5503) | ✅ Merged | **Invisible admin action.** Non-admins couldn't see the "remove duplicate" button on a testcase at all. It now shows as disabled with a tooltip explaining it's admin-only, and the server still enforces the check. |
 | [OpenWhispr](https://github.com/OpenWhispr/openwhispr) | [#2651](https://github.com/OpenWhispr/openwhispr/pull/2651) | ✅ Merged | Idle-timeout for streaming replies, so local and self-hosted models get time to respond instead of being cut off |
+| [OpenWhispr](https://github.com/OpenWhispr/openwhispr) | [#3744](https://github.com/OpenWhispr/openwhispr/pull/3744) | ✅ Merged | **Dead pill buttons on Windows.** After a take that stayed in the pill, its buttons stopped responding: `hide()` had also hidden Chromium's input window, and `showInactive()` did not bring it back. The agent window now restores clicks on every show, as the dictation pill already did. |
 | [ClickHouse/clickhouse-js](https://github.com/ClickHouse/clickhouse-js) | [#1178](https://github.com/ClickHouse/clickhouse-js/pull/1178) | 🔄 In review | **Wrong error after partial results.** When a query failed after result rows were already written, the client could report an old row's error code (60) instead of the real failure (395). The shared parser now reads the exception from the final row in both the Node.js and Web clients. |
 | [nodejs/undici](https://github.com/nodejs/undici) | [#6191](https://github.com/nodejs/undici/pull/6191) | 🔄 In review | **Hung HTTP/2 aborts.** Aborting a request whose body was still queued behind flow control never sent `RST_STREAM`, looping on empty DATA frames until the process was OOM-killed. Aborts now send `RST_STREAM (CANCEL)` promptly. |
 | [documentdb/documentdb](https://github.com/documentdb/documentdb) | [#819](https://github.com/documentdb/documentdb/pull/819) | 🔄 In review | **Sorted cursors starved other reads.** They expired after 60 idle seconds and could pin every data-pool connection. They now default to 600s, reject unsupported `noCursorTimeout`, and always leave one connection for ordinary reads. |
 | [mermaid-js/mermaid](https://github.com/mermaid-js/mermaid) | [#8350](https://github.com/mermaid-js/mermaid/pull/8350) | 🔄 In review | **Parentheses broke flowchart labels.** `A[Label (note)]` failed to parse unless quoted. Added a dedicated lexer state so square-bracket labels accept them. |
 | [vLLM](https://github.com/vllm-project/vllm) | [#60512](https://github.com/vllm-project/vllm/pull/60512) | 🔄 In review | Keep still-prefilling rows out of full CUDA-graph decode, fixing nondeterministic one-token prompts on Mamba-hybrid models |
+| [vLLM](https://github.com/vllm-project/vllm) | [#73707](https://github.com/vllm-project/vllm/pull/73707) | 🔄 In review | **Inflated benchmark speedups.** The fused collective benchmark looked up old baseline names, so a slower compiled baseline could inflate the reported speedup and a valid uncompiled baseline could be missed entirely. It now picks the fastest successful standard timing for unquantized, FP8 and FP4 separately, shared by the console and Markdown reports. |
 | [SGLang](https://github.com/sgl-project/sglang) | [#42424](https://github.com/sgl-project/sglang/pull/42424) | 🔄 In review | Reject `--speculative-token-map` when the target `lm_head` is vocab-sharded, instead of a device-side assert at init |
 | [Signet-AI/signetai](https://github.com/Signet-AI/signetai) | [#2328](https://github.com/Signet-AI/signetai/pull/2328) | 🔄 In review | **Silently dropped setup flags.** On an existing installation, `signet setup --non-interactive` ignored `--name`, `--embedding-provider`, `--extraction-provider` and `--remote-url`, printed success and exited 0, and `--dry-run` could still write `agent.yaml` and start the daemon. It now refuses flags that branch does not apply, names them, and exits 1 before anything is written. |
 
